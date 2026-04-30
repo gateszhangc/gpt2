@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GPT-2 | Code and Models for Language Models are Unsupervised Multitask Learners</title>
+    <meta
+      name="description"
+      content="GPT-2 is OpenAI's archived release of code and models for Language Models are Unsupervised Multitask Learners, including 124M, 355M, 774M, and 1.5B parameter transformer language models trained on WebText."
+    />
+    <meta
+      name="keywords"
+      content="gpt2, GPT-2, OpenAI GPT-2, language models are unsupervised multitask learners, transformer language model, WebText, 124M, 355M, 774M, 1.5B, text generation, model release, sample generation, encoder, unconditional samples, fine tuning"
+    />
+    <meta name="author" content="GPT-2 Reference Guide" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://gpt2.homes/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="GPT-2 | Code and Models for Language Models are Unsupervised Multitask Learners" />
+    <meta property="og:url" content="https://gpt2.homes/" />
+    <meta
+      property="og:description"
+      content="A concise static guide to GPT-2, the archived OpenAI repository for transformer language model code, staged model releases, generation scripts, and safety context."
+    />
+    <meta property="og:site_name" content="GPT-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="GPT-2 | OpenAI Transformer Language Model Reference" />
+    <meta
+      name="twitter:description"
+      content="Explore GPT-2 model sizes, repository structure, sample generation workflow, WebText context, and model-card limitations."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="GPT-2 home">
+        <canvas id="brand-canvas" class="brand-canvas" width="48" height="48" aria-hidden="true"></canvas>
+        <span>GPT-2</span>
+      </a>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#models">Models</a>
+        <a href="#usage">Usage</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Transformer language model archive</p>
+          <h1>GPT-2 code and models for unsupervised multitask learning.</h1>
+          <p class="hero-lede">
+            GPT-2 is the OpenAI release behind “Language Models are Unsupervised Multitask Learners,” packaging transformer language model code, byte-pair encoding tools, generation scripts, and staged checkpoints from 124M to 1.5B parameters.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="https://graphify.homes/" rel="noopener">Explore GPT-2</a>
+            <a class="secondary-button" href="#overview">Read the guide</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="GPT-2 canvas model preview">
+          <div class="panel-topline">
+            <span>Archived reference</span>
+            <strong>Transformer LM</strong>
+          </div>
+          <canvas id="gpt-canvas" class="gpt-canvas" width="720" height="420" aria-label="Canvas-designed GPT-2 logo and transformer model preview"></canvas>
+          <div class="stat-stack">
+            <div>
+              <span>Largest release</span>
+              <strong>1.5B</strong>
+            </div>
+            <div>
+              <span>Model family</span>
+              <strong>4 sizes</strong>
+            </div>
+            <div>
+              <span>Training corpus</span>
+              <strong>WebText</strong>
+            </div>
+            <div>
+              <span>Status</span>
+              <strong>Archived</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="source-strip" aria-label="GPT-2 repository concepts">
+        <span>Transformer</span>
+        <span>WebText</span>
+        <span>Encoder</span>
+        <span>Sample Scripts</span>
+        <span>Model Card</span>
+        <span>Archive</span>
+      </section>
+
+      <section id="overview" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Overview</p>
+          <h2>A compact release that shaped modern text generation research.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="card-index">01</span>
+            <h3>Unsupervised multitask framing</h3>
+            <p>GPT-2 demonstrated that a large language model trained on broad web text could perform many tasks through prompting, without task-specific supervised fine-tuning.</p>
+          </article>
+          <article class="feature-card">
+            <span class="card-index">02</span>
+            <h3>Repository-first release</h3>
+            <p>The official repository includes source code, model download tooling, byte-pair encoder files, interactive sampling, unconditional sampling, and domain-conditional sample examples.</p>
+          </article>
+          <article class="feature-card">
+            <span class="card-index">03</span>
+            <h3>Staged checkpoint history</h3>
+            <p>The public release moved through multiple checkpoint sizes, culminating in the 1.5B parameter model and the accompanying model card with intended-use and limitation notes.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="models" class="models-section">
+        <div class="models-copy">
+          <p class="eyebrow">Released Models</p>
+          <h2>Four checkpoint sizes, one transformer language model family.</h2>
+          <p>
+            The GPT-2 repository references 124M, 355M, 774M, and 1.5B parameter model directories. The staged approach made it easier to study capability scaling, output quality, compute requirements, and safety tradeoffs across model sizes.
+          </p>
+        </div>
+        <div class="model-list">
+          <div class="model-item">
+            <span>124M</span>
+            <p>Smallest released checkpoint, practical for quick local experiments and repository smoke tests.</p>
+          </div>
+          <div class="model-item">
+            <span>355M</span>
+            <p>Mid-size checkpoint released after the initial public code and sample release.</p>
+          </div>
+          <div class="model-item">
+            <span>774M</span>
+            <p>Larger checkpoint that expanded public access before the full model release.</p>
+          </div>
+          <div class="model-item">
+            <span>1.5B</span>
+            <p>Full-size GPT-2 model release, paired with the model card and broader safety discussion.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="usage" class="usage-section">
+        <div class="usage-document">
+          <div class="doc-header">
+            <div>
+              <p class="eyebrow">Repository Workflow</p>
+              <h2>What the original project helps you run.</h2>
+            </div>
+            <span>Python 3</span>
+          </div>
+          <div class="doc-grid">
+            <div>
+              <h3>Install dependencies</h3>
+              <p>The repository documents Python 3 setup and dependency installation before downloading model checkpoints.</p>
+            </div>
+            <div>
+              <h3>Download checkpoints</h3>
+              <p>A download script retrieves model files for a chosen size such as 124M, 355M, 774M, or 1.5B.</p>
+            </div>
+            <div>
+              <h3>Generate samples</h3>
+              <p>Interactive and unconditional sample scripts expose the core text generation behavior from the released models.</p>
+            </div>
+            <div>
+              <h3>Study limitations</h3>
+              <p>The model card describes intended use, out-of-scope use, dataset context, and known biases or misuse risks.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="safety-section">
+        <div class="section-heading">
+          <p class="eyebrow">Safety Context</p>
+          <h2>GPT-2 is useful historical infrastructure, not a neutral source of truth.</h2>
+        </div>
+        <div class="safety-grid">
+          <article>
+            <h3>Generated text can be false</h3>
+            <p>GPT-2 predicts plausible continuations, so outputs can sound coherent while inventing facts, citations, events, or claims.</p>
+          </article>
+          <article>
+            <h3>WebText carries bias</h3>
+            <p>The model reflects patterns in its training distribution, including social bias, toxic language, and uneven coverage across topics and groups.</p>
+          </article>
+          <article>
+            <h3>Use with clear boundaries</h3>
+            <p>Research demos, educational exploration, and controlled text generation are better fits than high-stakes decisions or identity-sensitive inference.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="faq-section">
+        <div class="section-heading">
+          <p class="eyebrow">FAQ</p>
+          <h2>Fast answers for understanding the GPT-2 repository.</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>What is GPT-2?</summary>
+            <p>GPT-2 is a transformer language model release from OpenAI, associated with the paper “Language Models are Unsupervised Multitask Learners.”</p>
+          </details>
+          <details>
+            <summary>What model sizes were released?</summary>
+            <p>The repository references four model sizes: 124M, 355M, 774M, and 1.5B parameters.</p>
+          </details>
+          <details>
+            <summary>What is WebText?</summary>
+            <p>WebText is the broad web-text training corpus described for GPT-2, built from outbound Reddit links with filtering described in the paper and model card.</p>
+          </details>
+          <details>
+            <summary>Is the original repository still active?</summary>
+            <p>The GitHub repository is archived. It remains useful as historical reference code and model-release documentation.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>GPT-2</strong>
+        <p>Code and model reference for Language Models are Unsupervised Multitask Learners.</p>
+      </div>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <script src="./canvas-design.js"></script>
+  </body>
+</html>

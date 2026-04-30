@@ -1,0 +1,16 @@
+{
+  "name": "GPT-2",
+  "short_name": "GPT-2",
+  "description": "Code and model reference for Language Models are Unsupervised Multitask Learners.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f4",
+  "theme_color": "#15191f",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "72x72",
+      "type": "image/svg+xml"
+    }
+  ]
+}
