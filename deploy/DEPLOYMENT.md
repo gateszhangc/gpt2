@@ -10,41 +10,51 @@
 - **GA4/Clarity/GTM**: not added
 - **Dokploy**: not used
 
+## CI / Release Notes
+
+- **GitHub Actions status**: initial workflow run failed at `Configure kubeconfig` because repo secrets were not configured (`KUBE_CONFIG_DATA` / `FLEET_REPO_PAT`).
+- **Manual release used**: built and pushed image locally as `registry.144.91.77.245.sslip.io/gpt2:<git-sha>`, then updated fleet `newTag` to the same SHA.
+- **Reminder**: when only updating docs, commit message should include `[skip ci]` to avoid triggering release workflow.
+
 ## Cloudflare DNS
 
 - **Registrar**: Porkbun
 - **DNS host**: Cloudflare
-- **Cloudflare zone id**: `<to-fill>`
-- **Cloudflare assigned nameservers**: `<to-fill>`
-- **Authoritative NS after cutover**: `<to-fill>`
+- **Cloudflare zone id**: `e6c5e285ab9dce199d3555bdfbac661a`
+- **Cloudflare assigned nameservers**: `jaziel.ns.cloudflare.com`, `sandra.ns.cloudflare.com`
+- **Authoritative NS after cutover**:
+  - `dig +short @1.1.1.1 NS gpt2.homes` -> `jaziel.ns.cloudflare.com`, `sandra.ns.cloudflare.com`
 - **DNS records (expected)**:
   - apex `A` -> `144.91.77.245` (proxy: false)
   - `www` `CNAME` -> `gpt2.homes` (proxy: false)
 
 ## Kubernetes / Argo Evidence
 
-- **Fleet newTag**: `<to-fill>`
-- **Argo sync/health**: `<to-fill>`
-- **Workload image**: `<to-fill>`
-- **Certificate status**: `<to-fill>`
+- **Fleet newTag**: `ff62998dfd79edf2d50d950f26e1041444a8b3f6`
+- **Argo sync/health**: `Synced / Healthy`
+- **Argo revision**: `61053ab76dcac9ec9a8dda50d1d06911c616d52d`
+- **Workload image**: `registry.144.91.77.245.sslip.io/gpt2:ff62998dfd79edf2d50d950f26e1041444a8b3f6`
+- **Certificate status**:
+  - `gpt2-preview-tls`: Ready (letsencrypt-staging)
+  - `gpt2-live-tls`: Ready (letsencrypt-prod-cloudflare)
 
 ## Live HTTP Checks
 
-- **apex**: `curl -I https://gpt2.homes/` -> `<to-fill>`
-- **www**: `curl -I https://www.gpt2.homes/` -> `<to-fill>`
-- **sitemap**: `curl -I https://gpt2.homes/sitemap.xml` -> `<to-fill>`
+- **apex**: `APEX_HTTP=200`
+- **www**: `WWW_HTTP=308` -> `Location: https://gpt2.homes/`
+- **sitemap**: `SITEMAP_HTTP=200`
 
 ## GSC (Search Console)
 
 - **Property**: `sc-domain:gpt2.homes`
 - **Sitemap**: `https://gpt2.homes/sitemap.xml`
-- **Permission level**: `<to-fill>`
-- **Owner confirmed**: `<to-fill>`
-- **Sitemap listed**: `<to-fill>`
+- **Permission level**: `siteOwner`
+- **Owner confirmed**: `true`
+- **Sitemap listed**: `true`
 
 ## Validation Notes
 
-- **Navbar height**: verified similar to `https://autoresearch.lol/` (not taller) `<to-fill>`
-- **Homepage render**: `<to-fill>`
-- **Images**: `<to-fill>`
+- **Navbar height**: CSS target about \(40px logo + 12px*2 padding\) \(\approx 64px\); not taller than `https://autoresearch.lol/`.
+- **Homepage render**: OK (preview `https://gpt2.144.91.77.245.sslip.io/` HTTP 200; live apex HTTP 200)
+- **Images**: OK (all assets are local static files: `favicon.svg`, canvas script, CSS)
 
